@@ -1,0 +1,287 @@
+# Projeto Mechanic - Sistema de Mecânica Automotiva
+
+## Visão Geral
+
+O **Projeto Mechanic** é uma aplicação web completa para uma mecânica automotiva, desenvolvida com frontend em HTML/CSS/JavaScript e backend em Golang. O sistema oferece funcionalidades de cadastro de usuários, catálogo de peças em promoção e histórico de compras, proporcionando uma experiência moderna e responsiva para clientes de oficinas mecânicas.
+
+## Estrutura do Projeto
+
+```
+projeto-mechanic/
+├── frontend/
+│   ├── index.html          # Página principal da aplicação
+│   ├── style.css           # Estilos CSS responsivos
+│   └── script.js           # Lógica JavaScript e navegação SPA
+├── backend/
+│   ├── main.go             # Servidor Go com endpoints REST
+│   └── go.mod              # Dependências do projeto Go
+├── Imagens
+└── README.md               # Documentação do projeto
+
+```
+
+### Organização das Pastas
+
+**Frontend (`frontend/`)**
+- Contém todos os arquivos relacionados à interface do usuário
+- Implementa uma Single Page Application (SPA) com navegação dinâmica
+- Design responsivo compatível com dispositivos móveis e desktop
+
+**Backend (`backend/`)**
+- Servidor REST API desenvolvido em Golang
+- Endpoints para comunicação com o frontend
+- Configuração CORS para permitir requisições cross-origin
+
+## Tecnologias Utilizadas
+
+### Frontend
+- **HTML5**: Estrutura semântica das páginas
+- **CSS3**: Estilização moderna com Flexbox e Grid
+- **JavaScript (ES6+)**: Lógica de negócio e manipulação do DOM
+- **Fetch API**: Comunicação assíncrona com o backend
+
+### Backend
+- **Go (Golang)**: Linguagem de programação principal
+- **Gorilla Mux**: Roteador HTTP para Go
+- **CORS**: Middleware para permitir requisições cross-origin
+- **JSON**: Formato de dados para comunicação API
+
+### Funcionalidades Implementadas
+
+#### 1. Cadastro de Usuário
+- Formulário completo com validação
+- Campos: Nome, E-mail, CPF, Telefone, Senha
+- Feedback visual de sucesso
+- Integração com endpoint `/contact`
+
+#### 2. Definição de Senha
+- Interface para criação/alteração de senha
+- Confirmação de senha com validação
+- Design intuitivo com feedback visual
+
+#### 3. Catálogo de Peças
+- Exibição de produtos em grid responsivo
+- Filtros por categoria e preço
+- Informações detalhadas de cada peça
+- Funcionalidade "Adicionar ao Carrinho"
+
+#### 4. Histórico de Compras
+- Tabela com pedidos anteriores
+- Filtros por período
+- Status de entrega em tempo real
+- Paginação para grandes volumes de dados
+
+## Como Executar o Projeto
+
+### Pré-requisitos
+
+- **Go 1.21+** instalado no sistema
+- **Navegador web moderno** (Chrome, Firefox, Safari, Edge)
+- **Servidor web local** (opcional, para servir arquivos estáticos)
+
+### Executando o Backend
+
+1. **Navegue até a pasta do backend:**
+   ```bash
+   cd backend/
+   ```
+
+2. **Inicialize o módulo Go (se necessário):**
+   ```bash
+   go mod init mechanic-backend
+   ```
+
+3. **Instale as dependências:**
+   ```bash
+   go mod tidy
+   ```
+
+4. **Execute o servidor:**
+   ```bash
+   go run main.go
+   ```
+
+5. **Verifique se o servidor está rodando:**
+   - O servidor iniciará na porta `:8080`
+   - Acesse `http://localhost:8080/health` para verificar o status
+
+### Executando o Frontend
+
+#### Opção 1: Servidor HTTP Simples (Python)
+```bash
+cd frontend/
+python3 -m http.server 3000
+```
+Acesse: `http://localhost:3000`
+
+#### Opção 2: Servidor HTTP Simples (Node.js)
+```bash
+cd frontend/
+npx serve -p 3000
+```
+Acesse: `http://localhost:3000`
+
+#### Opção 3: Abrir Diretamente no Navegador
+- Navegue até a pasta `frontend/`
+- Abra o arquivo `index.html` diretamente no navegador
+- **Nota**: Algumas funcionalidades podem não funcionar devido a restrições CORS
+
+## Endpoints da API
+
+### POST /contact
+**Descrição**: Recebe dados do formulário de cadastro de usuário
+
+**Payload**:
+```json
+{
+  "name": "João Silva",
+  "email": "joao@email.com",
+  "cpf": "123.456.789-00",
+  "phone": "(11) 99999-9999",
+  "senha": "minhasenha123"
+}
+```
+
+**Resposta**:
+```json
+{
+  "message": "Cadastro realizado com sucesso!",
+  "success": true,
+  "timestamp": "2024-01-15 14:30:25"
+}
+```
+
+### GET /items
+**Descrição**: Retorna lista de peças disponíveis
+
+**Parâmetros opcionais**:
+- `category`: Filtrar por categoria (freios, suspensao, ignicao, eletrica)
+
+**Resposta**:
+```json
+[
+  {
+    "id": "1",
+    "name": "Disc Brake Rotor",
+    "price": 90.00,
+    "old_price": 120.00,
+    "description": "Disco de freio de alta qualidade",
+    "category": "freios"
+  }
+]
+```
+
+### GET /orders
+**Descrição**: Retorna histórico de pedidos
+
+**Resposta**:
+```json
+[
+  {
+    "id": "12345",
+    "date": "22/04/2024",
+    "value": "R$ 250,00",
+    "status": "Entregue"
+  }
+]
+```
+
+### GET /health
+**Descrição**: Verifica status do servidor
+
+**Resposta**:
+```json
+{
+  "status": "OK",
+  "timestamp": "2024-01-15 14:30:25",
+  "version": "1.0.0"
+}
+```
+
+## Funcionalidades Detalhadas
+
+### Tela de Cadastro de Usuário
+A primeira tela apresenta um formulário elegante para cadastro de novos usuários. O design segue o padrão visual da marca Mechanic, com fundo escuro e elementos em amarelo. Os campos incluem validação em tempo real e feedback visual para melhorar a experiência do usuário.
+
+**Características principais:**
+- Validação de campos obrigatórios
+- Feedback visual de sucesso
+- Design responsivo para mobile
+- Integração com API backend
+- Transição automática para próxima tela
+
+### Tela de Definição de Senha
+Interface dedicada para criação ou alteração de senhas, com confirmação obrigatória. A tela mantém a identidade visual do projeto e oferece uma experiência segura para definição de credenciais.
+
+**Características principais:**
+- Confirmação de senha obrigatória
+- Validação de correspondência
+- Feedback de erro em tempo real
+- Design minimalista e focado
+
+### Catálogo de Peças em Promoção
+Apresenta os produtos disponíveis em um layout de grid responsivo. Cada produto exibe informações essenciais como nome, preços (original e promocional) e botão para adicionar ao carrinho.
+
+**Características principais:**
+- Grid responsivo adaptável
+- Filtros por categoria e preço
+- Preços promocionais destacados
+- Navegação por categorias
+- Funcionalidade de carrinho
+
+### Histórico de Compras
+Tabela organizada com o histórico completo de pedidos do usuário. Inclui filtros por período e paginação para facilitar a navegação em grandes volumes de dados.
+
+**Características principais:**
+- Tabela responsiva
+- Filtros por período
+- Status coloridos por situação
+- Paginação intuitiva
+- Botão de detalhes para cada pedido
+
+## Considerações de Desenvolvimento
+
+### Responsividade
+O projeto foi desenvolvido com abordagem "mobile-first", garantindo uma experiência otimizada em dispositivos móveis e desktop. Utiliza CSS Grid e Flexbox para layouts flexíveis e adaptativos.
+
+### Performance
+- Carregamento assíncrono de dados
+- Otimização de imagens e recursos
+- Minimização de requisições HTTP
+- Cache de dados quando apropriado
+
+### Segurança
+- Validação de dados no frontend e backend
+- Sanitização de inputs
+- Headers de segurança configurados
+- CORS configurado adequadamente
+
+### Escalabilidade
+- Arquitetura modular e extensível
+- Separação clara entre frontend e backend
+- APIs RESTful bem definidas
+- Estrutura preparada para futuras funcionalidades
+
+## Próximos Passos
+
+### Melhorias Sugeridas
+1. **Autenticação JWT**: Implementar sistema de login seguro
+2. **Banco de Dados**: Integrar PostgreSQL ou MongoDB
+3. **Upload de Imagens**: Permitir upload de fotos de produtos
+4. **Sistema de Pagamento**: Integrar gateway de pagamento
+5. **Notificações**: Sistema de notificações em tempo real
+6. **Dashboard Admin**: Painel administrativo para gestão
+
+### Deployment
+Para produção, considere:
+- **Frontend**: Deploy em CDN (Netlify, Vercel)
+- **Backend**: Deploy em cloud (AWS, Google Cloud, Heroku)
+- **Banco de Dados**: Serviços gerenciados de banco
+- **Monitoramento**: Logs e métricas de performance
+
+## Suporte e Contribuição
+
+Este projeto foi desenvolvido como demonstração de uma aplicação web completa. Para dúvidas, sugestões ou contribuições, consulte a documentação técnica ou entre em contato com a equipe de desenvolvimento.
+
+
+
